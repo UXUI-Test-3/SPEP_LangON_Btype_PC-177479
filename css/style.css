@@ -380,3 +380,10 @@ ul { list-style: none; }
 }
 .sc__copy h2 .ln:nth-child(2) > span::after { background-position: 0 -56px; }
 #scCopyB h2 { --gw: 386px; --ga: 111.6deg; }
+
+/* 2363:4839 헤더 '플랜 시작하기' · 2363:5281 '바로 시작하기' 버튼 그라데이션 (#2F6BFF → #3A86FF → #3EE6C1) */
+.btn-sq--sm, .btn-sq--navy {
+  background: linear-gradient(96deg, #2f6bff 0%, #3a86ff 45%, #3ee6c1 89%);
+  transition: filter .3s var(--ease-out), scale .3s var(--ease-out);
+}
+.btn-sq--sm:hover, .btn-sq--navy:hover { background: linear-gradient(96deg, #2f6bff 0%, #3a86ff 45%, #3ee6c1 89%); filter: brightness(1.08) saturate(1.05); }
