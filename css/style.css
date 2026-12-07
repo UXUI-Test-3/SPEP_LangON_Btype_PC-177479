@@ -129,7 +129,7 @@ ul { list-style: none; }
 .ui-label { position: absolute; font-size: 18px; font-weight: 600; line-height: normal; color: rgba(0, 0, 0, 0.28); white-space: nowrap; pointer-events: none; }
 
 /* ---------- 02 → 03 How(네이비) → 원형 마스크 ---------- */
-.hc { height: calc(var(--vhd) + 8850px); background: #fff; }   /* 히어로 → 원형 마스크 → How → What → Knowing ⇄ Speaking */
+.hc { height: calc(var(--vhd) + 8200px); background: #fff; }   /* 히어로 → 원형 마스크 → How → What → Knowing ⇄ Speaking */
 .hw__bg { position: absolute; inset: 0; background: var(--blue); opacity: 0; }
 .br__stage { position: absolute; inset: 0; background: #fff; opacity: 0; visibility: hidden; }
 .br__frame { position: absolute; left: 0; top: 144px; width: 1920px; height: 792px; }
@@ -168,7 +168,7 @@ ul { list-style: none; }
 .sc .sticky-frame { background: #fff; }
 /* 카드: 화면 기준 좌표. 시작 = 화면에서 24px 안쪽, 끝 = 1600×600 (frame-1080 의 160,240) */
 .sc__card { position: absolute; inset: 0; clip-path: inset(24px 24px 24px 24px round 40px); background: #dcdcdc; will-change: clip-path; }
-.sc__photo-a { position: absolute; left: 24px; top: 24px; width: calc(100% - 48px); height: calc(100% - 48px); object-fit: cover; will-change: transform; }
+.sc__photo-a { position: absolute; left: 24px; top: 24px; width: calc(100% - 48px); height: calc(100% - 48px); object-fit: cover; will-change: transform; transform-origin: 50.2% 56.2%; }   /* 확대 기준점 = 사진 속 휴대폰 */
 .sc__label-a { left: 50%; top: 50%; transform: translate(-50%, -50%); color: rgba(0, 0, 0, 0.3); }
 .sc__photo-b {
   position: absolute; overflow: clip; opacity: 0; will-change: transform, opacity;
@@ -261,7 +261,9 @@ ul { list-style: none; }
 .contact__left { position: absolute; left: 160px; top: 157px; display: flex; flex-direction: column; align-items: flex-start; gap: 48px; }
 .contact__grid { position: absolute; left: 936px; top: 157px; display: grid; grid-template-columns: 400px 400px; gap: 20px 24px; }
 .qcard { position: relative; height: 230px; padding: 28px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); display: block; transition: translate .45s var(--ease-out), box-shadow .45s var(--ease-out); }
-.qcard strong { font-size: 19px; font-weight: 600; line-height: normal; }
+.qcard strong { font-size: 19px; font-weight: 600; line-height: normal; display: block; margin-top: 36px; }
+/* 2363:5281 카드 왼쪽 위 32px 그라데이션 원형 아이콘 (그림자 포함 62px SVG, 원은 (28,24)) */
+.qcard__ic { position: absolute; left: calc(28px - 14.545px); top: calc(24px - 8.727px); width: 62px; height: 62px; max-width: none; pointer-events: none; }
 .qcard i { position: absolute; right: 28px; top: 24px; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font-style: normal; font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 500; color: var(--gray); transition: background-color .35s, color .35s, transform .45s var(--ease-out); }
 .qcard p { position: absolute; left: 28px; bottom: 28px; font-size: 15px; line-height: 1.6; color: var(--gray); }
 .qcard:hover { translate: 0 -4px; box-shadow: inset 0 0 0 1px var(--line), 0 24px 48px -20px rgba(0, 0, 0, 0.35); }
@@ -341,6 +343,13 @@ ul { list-style: none; }
 /* 2301:22989 히어로 스크롤: 제목이 흰색 → 그라데이션(#19D3C5 → #0095FF → #6B9AFE → #DCF17E)으로 바뀜.
    그라데이션 글자를 흰 글자 위에 겹쳐 두고, --gp(0→1) 값으로 왼쪽부터 드러냄. 두 줄이 하나의 그라데이션(546×200)을 나눠 씀 */
 .hero__title .ln > span { position: relative; --gp: 0; }
+/* 2363:4839 첫 화면: 제목 앞부분("알고")만 민트 → 흰색 그라데이션. 두 줄이 546×200 그라데이션 하나를 나눠 씀 */
+.hero__title .ln > span {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(113.4deg, #19d3c5 5.4%, #fff 39.8%);
+  background-size: 546px 200px; background-repeat: no-repeat;
+}
+.hero__title .ln:nth-child(2) > span { background-position: 0 -100px; }
 .hero__title .ln > span::after {
   content: attr(data-text); position: absolute; inset: 0; white-space: nowrap; pointer-events: none;
   color: transparent; -webkit-background-clip: text; background-clip: text;
@@ -352,7 +361,7 @@ ul { list-style: none; }
 .hero__title .ln:nth-child(2) > span::after { background-position: 0 -100px; }
 /* 바깥(#heroStarOut)은 퇴장, 안쪽(#heroStar)은 등장, img 는 반복 — 한 요소에 트윈이 겹치면 되감을 때 값이 꼬여서 나눔 */
 .hero__star { position: absolute; left: 1301px; top: 438px; width: 447px; height: 449px; pointer-events: none; will-change: transform, opacity; }
-.hero__star-in { width: 100%; height: 100%; visibility: hidden; will-change: transform, opacity; }
+.hero__star-in { width: 100%; height: 100%; transform: rotate(-21.26deg) scale(0.5615); will-change: transform, opacity; }
 .hero__star img { display: block; width: 100%; height: 100%; }
 
 /* 2270:10628 히어로 하단 바 이름표도 18px 그라데이션 별 (글자는 별 왼쪽에서 26px) */

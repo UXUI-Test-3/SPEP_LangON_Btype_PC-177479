@@ -105,7 +105,12 @@
       .from('.hero__sub .ln > span', { yPercent: 112, duration: 1, stagger: 0.07 }, 0.6)
       .from('.hero__cta', { autoAlpha: 0, y: 24, duration: 0.9 }, 0.9)
       .from('#heroBar > *', { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.1 }, 1.05)
-      .from('#gnb .gnb__inner', { autoAlpha: 0, y: -20, duration: 1 }, 0.4);
+      .from('#gnb .gnb__inner', { autoAlpha: 0, y: -20, duration: 1 }, 0.4)
+      // 2363:4839: 첫 화면부터 작은 별이 보임 — 바깥(#heroStarOut)만 페이드인해서 스크롤 트윈(#heroStar)과 겹치지 않게 함
+      .from('#heroStarOut', { autoAlpha: 0, scale: 0.6, duration: 0.8, ease: 'back.out(1.4)' }, 0.1)
+      // 2363:4839 → 2301:22989: 스크롤 없이 바로 제목이 그라데이션으로 채워지고, 작은 별이 기울기를 풀며 큰 별로 자람
+      .fromTo('.hero__title .ln > span', { '--gp': 0 }, { '--gp': 1, duration: 1.3, stagger: 0.25, ease: 'power1.inOut' }, 0.45)
+      .fromTo('#heroStar', { scale: 0.5615, rotation: -21.26 }, { scale: 1, rotation: 0, duration: 1.3, ease: 'back.out(1.3)' }, 0.5);
     // 별은 나타난 뒤 제자리에서 은은하게 숨쉬듯 반짝임 (스크롤 모션은 #heroStar, 반복은 안쪽 img)
     gsap.to('#heroStar img', { scale: 1.06, rotation: 6, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   }
@@ -148,7 +153,7 @@
     const C = 1700;   // ④ How → What (376:22852)
     const D = 2650;   // ⑤ S 말풍선이 심벌로 작아지며 Knowing ⇄ Speaking (376:22904)
     const END = 3800;
-    const INTRO = 300;  // ⓪ 2301:22989: 맨 앞 스크롤 구간 — 제목이 그라데이션으로 바뀌고 별이 나타남. 기존 구간은 모두 이만큼 뒤로 밀림
+    const INTRO = 0;  // ⓪ 그라데이션 제목 + 별 변화는 이제 로딩 모션(hero)에서 처리 — 스크롤 앞 구간 없음
     const phase = (u) => (u < 200 ? 1 : u < C + 200 ? 2 : u < D + 300 ? 3 : 4);
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: pinScrub(sec, {
       onRefresh: apply,
@@ -228,13 +233,8 @@
       .fromTo('#bridgeCap', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 200, ease: 'power2.out', immediateRender: false }, D + 700)
       .to({}, { duration: END - (D + 900) }, D + 900);
 
-    // ⓪ 기존 구간을 INTRO 만큼 뒤로 밀고, 비워진 앞부분에 그라데이션 제목 + 별 등장을 넣음
-    tl.getChildren(false, true, true).forEach((c) => c.startTime(c.startTime() + INTRO));
-    // 시작 상태(흰 제목 · 숨은 별)를 바로 적용해 두어야 위로 되감았을 때 2270:10573 화면으로 정확히 돌아옴
-    tl.fromTo('.hero__title .ln > span', { '--gp': 0 }, { '--gp': 1, duration: 200, stagger: 50, ease: 'power1.inOut' }, 10)
-      .fromTo('#heroStar', { autoAlpha: 0, scale: 0.2, rotation: -120 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 230, ease: 'back.out(1.3)' }, 50)
-      // 히어로 카피가 빠질 때 별도 함께 위로 빠짐
-      .fromTo('#heroStarOut', { autoAlpha: 1, y: 0, scale: 1, rotation: 0 }, { autoAlpha: 0, y: -120, scale: 0.7, rotation: 40, duration: 220, ease: 'power2.in', immediateRender: false }, INTRO + 40);
+    // 히어로 카피가 빠질 때 별도 함께 위로 빠짐
+    tl.fromTo('#heroStarOut', { autoAlpha: 1, y: 0, scale: 1, rotation: 0 }, { autoAlpha: 0, y: -120, scale: 0.7, rotation: 40, duration: 220, ease: 'power2.in', immediateRender: false }, INTRO + 40);
   }
 
   // 06 → 07: 화면을 채운 사진 프레임이 가로 카드(1600×600)로 줄어들고,
@@ -264,13 +264,14 @@
     tl.fromTo('#scCopyA h2 .ln > span', { '--gp': 0 }, { '--gp': 1, duration: 200, stagger: 50, ease: 'power1.inOut' }, 30)
       .fromTo('#scCopyB h2 .ln > span', { '--gp': 0 }, { '--gp': 1, duration: 200, stagger: 50, ease: 'power1.inOut' }, 1030);
     tl.fromTo('#scCard', { clipPath: 'inset(24px 24px 24px 24px round 40px)' }, { clipPath: endClip, duration: 600, ease: 'power2.inOut', immediateRender: false }, 350)
-      .fromTo('#scA', { scale: 1 }, { scale: 1.1, duration: 600, ease: 'power2.inOut', immediateRender: false }, 350)
+      // 2363:5015 → 2363:5030: 사진이 휴대폰 쪽으로 확대되며, 휴대폰이 다음 사진의 휴대폰 자리(오른쪽)로 옮겨감
+      .fromTo('#scA', { scale: 1, x: 0, y: 0 }, { scale: 2.1, x: 436, y: -50, duration: 700, ease: 'power2.inOut', immediateRender: false }, 350)
       .to('#scLabelA', { autoAlpha: 0, duration: 120 }, 390)
       // 카피 교체
       .to('#scCopyA .ln > span', { yPercent: -130, duration: 150, stagger: 30, ease: 'power2.in' }, 510)
       .to('#scCopyA .p18s', { autoAlpha: 0, y: -20, duration: 150, ease: 'power2.in' }, 510)
-      // 사진 교체: 휴대폰을 든 손 클로즈업이 줌아웃되며 나타남
-      .fromTo('#scB', { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 280, ease: 'power2.out', immediateRender: false }, 750)
+      // 사진 교체: 확대가 끝나 갈 때 휴대폰을 든 손 클로즈업으로 자연스럽게 겹쳐 바뀜
+      .fromTo('#scB', { autoAlpha: 0 }, { autoAlpha: 1, duration: 240, ease: 'power1.inOut', immediateRender: false }, 800)
       .to('#scCopyB .ln > span', { yPercent: 0, duration: 170, stagger: 40, ease: 'power3.out' }, 850)
       .to('#scCopyB .p18s', { autoAlpha: 1, y: 0, duration: 150, ease: 'power2.out' }, 930)
       // 휴대폰 목업: 제자리에서 투명도만 진해지며 등장
