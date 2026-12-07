@@ -109,8 +109,8 @@
       // 2363:4839: 첫 화면부터 작은 별이 보임 — 바깥(#heroStarOut)만 페이드인해서 스크롤 트윈(#heroStar)과 겹치지 않게 함
       .from('#heroStarOut', { autoAlpha: 0, scale: 0.6, duration: 0.8, ease: 'back.out(1.4)' }, 0.1)
       // 2363:4839 → 2301:22989: 스크롤 없이 바로 제목이 그라데이션으로 채워지고, 작은 별이 기울기를 풀며 큰 별로 자람
-      .fromTo('.hero__title .ln > span', { '--gp': 0 }, { '--gp': 1, duration: 1.3, stagger: 0.25, ease: 'power1.inOut' }, 0.45)
-      .fromTo('#heroStar', { scale: 0.5615, rotation: -21.26 }, { scale: 1, rotation: 0, duration: 1.3, ease: 'back.out(1.3)' }, 0.5);
+      .fromTo('.hero__title .ln > span', { '--gp': 0 }, { '--gp': 1, duration: 1.2, stagger: 0.2, ease: 'power1.inOut' }, 0.3)
+      .fromTo('#heroStar', { scale: 0.5615, rotation: -21.26 }, { scale: 1, rotation: 0, duration: 1.3, ease: 'back.out(1.3)' }, 0.35);
     // 별은 나타난 뒤 제자리에서 은은하게 숨쉬듯 반짝임 (스크롤 모션은 #heroStar, 반복은 안쪽 img)
     gsap.to('#heroStar img', { scale: 1.06, rotation: 6, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   }
@@ -233,8 +233,9 @@
       .fromTo('#bridgeCap', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 200, ease: 'power2.out', immediateRender: false }, D + 700)
       .to({}, { duration: END - (D + 900) }, D + 900);
 
-    // 히어로 카피가 빠질 때 별도 함께 위로 빠짐
-    tl.fromTo('#heroStarOut', { autoAlpha: 1, y: 0, scale: 1, rotation: 0 }, { autoAlpha: 0, y: -120, scale: 0.7, rotation: 40, duration: 220, ease: 'power2.in', immediateRender: false }, INTRO + 40);
+    // 스크롤을 시작하면 별이 바로 돌면서 위로 떠오르고, 히어로 카피가 빠질 때 함께 사라짐
+    tl.fromTo('#heroStarOut', { y: 0, scale: 1, rotation: 0 }, { y: -200, scale: 1.2, rotation: 160, duration: 320, ease: 'power1.in', immediateRender: false }, 0)
+      .fromTo('#heroStar img', { opacity: 1 }, { opacity: 0, duration: 120, ease: 'power1.in', immediateRender: false }, 200);
   }
 
   // 06 → 07: 화면을 채운 사진 프레임이 가로 카드(1600×600)로 줄어들고,
